@@ -4,13 +4,34 @@
 \institute{Author's Institute}
 \date{Date of Pre}
 
+
 \begin{document}
 \begin{frame}[plain]
 \titlepage
 \end{frame}
 
-\section{Section 1}
+\begin{frame}[c, plain]
+\begin{minipage}{0.3\textwidth}
+    \hfill
+    \begin{tikzpicture}
+        \fill[buaa] (0, 0)circle[radius=30pt];
+        \node[white] at (0, 0) {\Large\textbf{Content}};
+    \end{tikzpicture}
+\end{minipage}\hspace{2em}
+\begin{minipage}{0.5\textwidth}
+    \tableofcontents
+\end{minipage}
+\end{frame}
+
+\section{Background}
+\subsection{Policy}
 \begin{frame}
+    \frametitle{Policy}
+    \framesubtitle{Sample Subtitle}
+    plain text
+\end{frame}
+\subsection{Subsection 2}
+\begin{frame}{Subsection 2}
 demo
 \end{frame}
 
