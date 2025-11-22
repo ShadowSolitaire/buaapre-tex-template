@@ -1,0 +1,88 @@
+% 封面页设置
+\setbeamertemplate{title page}{%
+    \hfill\inserttitlegraphic\par\vspace{.1\textheight}
+
+
+    \tikz\draw[line width=3pt, buaa, overlay, yshift=2pt] (0, 0) -- (18, 0);
+
+    \begin{beamercolorbox}[center, sep=10pt]{title}
+        \usebeamerfont{title}\inserttitle
+    \end{beamercolorbox}
+    \tikz\draw[line width=3pt, buaa, yshift=20pt, overlay] (0, 0) -- (18, 0);
+
+    \vspace{1pt}
+
+    \begin{beamercolorbox}[center]{author}
+        \usebeamerfont{author}\insertauthor
+    \end{beamercolorbox}
+
+    \vspace{10pt}
+    \begin{beamercolorbox}[center]{institute}
+        \usebeamerfont{institute}\insertinstitute
+    \end{beamercolorbox}
+
+    \vspace{10pt}
+    \begin{beamercolorbox}[center]{date}
+        \usebeamerfont{date}\insertdate
+    \end{beamercolorbox}
+
+}
+\titlegraphic{\includegraphics[height=0.23\textheight]{asserts/buaa.png}}
+
+% 目录设置
+\setbeamertemplate{section in toc}{
+    \begin{minipage}{2em}
+        \noindent\centering
+        \begin{beamercolorbox}[sep=10pt]{section in toc}
+            \inserttocsectionnumber.
+        \end{beamercolorbox}
+    \end{minipage}
+    \begin{minipage}{0.8\textwidth}
+        \noindent\centering
+        \begin{beamercolorbox}[sep=8pt]{section in toc}
+            \inserttocsection
+        \end{beamercolorbox}
+    \end{minipage}\vspace*{3pt}
+}
+\setbeamertemplate{subsection in toc}{
+    \begin{beamercolorbox}[sep=3pt]{subsection in toc}
+        \hspace{3em}\inserttocsubsection
+    \end{beamercolorbox}\vspace{2pt}
+}
+
+% 章节封面页设置
+\AtBeginSection[]{
+\begin{frame}<presentation>[c, plain]
+\sectionpage
+\end{frame}
+}
+
+\setbeamertemplate{section page}{
+\centering
+\begin{tikzpicture}[overlay]
+    \fill[buaa] (0, 10) -- ++(8, 0) -- ++(-5, -20) -- (0, -10);
+    \node[buaa, font=\Huge\bfseries\sffamily, right] at (6, 0) {\insertsection};
+    \node[white, font=\Huge\bfseries\sffamily, above left] at (5, 0) {\insertsectionnumber};
+    \draw[white, thick] (5, -1) -- ++(-0.5, -2);
+    \draw[white, thick] (4.9, -1.8) -- ++(-0.5, -2);
+    \fill[buaa] (10, -1) rectangle (14, -1.1);
+    \fill[buaa] (11, -1.2) rectangle (15, -1.3);
+    \node[opacity=0.7] at (2.33, -4.55) {\includegraphics[width=0.3\textwidth]{asserts/mainbuilding.png}};
+    %\node at (9, 3) {\insertlogo};
+\end{tikzpicture}
+}
+% 页标题设置
+\setbeamertemplate{frametitle}{
+    \vspace*{10pt}
+    \hspace*{1em} \begin{beamercolorbox}{frametitle}
+        \insertframetitle
+        %\tikz[overlay, xshift=7cm]\node at (0, 0){\insertlogo};
+        \par\footnotesize
+        \tikz[overlay, xshift=-0.5em]{\fill[buaa] (0, 0)rectangle (7, 0.15);}
+    \end{beamercolorbox}
+
+}
+% LOGO设置
+\setbeamertemplate{logo}{
+    \tikz[overlay, yshift=7.6cm, xshift=-2.3cm]\node at (0, 0) {\includegraphics[height=.13\textheight]{asserts/buaa.png}};
+}
